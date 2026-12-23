@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="JAKUNDAN : gagnez du temps et donnez vie à vos idées grâce à un logiciel dédié au dessin et à la conception architecturale.">
+<meta name="description" content="JAKUNDAN : un logiciel dédié au dessin, à la conception et à la présentation architecturale. Concevoir. Créer. Réaliser.">
 <meta name="theme-color" content="#003A79">
 <title>JAKUNDAN — Concevoir. Créer. Réaliser.</title>
 
@@ -19,15 +19,33 @@
   --pale:#F2F7FB;
   --line:#DCE7F0;
 }
-* {box-sizing:border-box;margin:0;padding:0}
-html {scroll-behavior:smooth}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html {
+  scroll-behavior:smooth;
+}
+
 body {
   font-family:Arial,Helvetica,sans-serif;
   color:var(--ink);
   line-height:1.65;
   background:var(--white);
 }
-.container {width:min(1120px,90%);margin:auto}
+
+.container {
+  width:min(1120px,90%);
+  margin:auto;
+}
+
+/* =========================
+   EN-TÊTE ET NAVIGATION
+========================= */
+
 header {
   background:white;
   border-bottom:1px solid var(--line);
@@ -35,6 +53,7 @@ header {
   top:0;
   z-index:10;
 }
+
 .nav {
   min-height:82px;
   display:flex;
@@ -42,132 +61,622 @@ header {
   justify-content:space-between;
   gap:20px;
 }
-.brand {display:flex;align-items:center;gap:12px;text-decoration:none}
-.brand img {width:55px;height:55px;object-fit:contain}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-decoration:none;
+}
+
+.brand img {
+  width:65px;
+  height:65px;
+  object-fit:contain;
+}
+
 .brand-name {
-  display:block;color:var(--navy);
-  font-size:25px;font-weight:900;letter-spacing:2px
+  display:block;
+  color:var(--navy);
+  font-size:25px;
+  font-weight:900;
+  letter-spacing:2px;
 }
+
 .brand-tag {
-  display:block;color:var(--muted);
-  font-size:10px;font-weight:bold;letter-spacing:1px
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  font-weight:bold;
+  letter-spacing:1px;
 }
-nav {display:flex;flex-wrap:wrap;gap:18px}
-nav a {text-decoration:none;color:var(--ink);font-size:14px;font-weight:bold}
-nav a:hover {color:var(--orange)}
+
+nav {
+  display:flex;
+  flex-wrap:wrap;
+  gap:18px;
+}
+
+nav a {
+  text-decoration:none;
+  color:var(--ink);
+  font-size:14px;
+  font-weight:bold;
+  transition:color .2s;
+}
+
+nav a:hover {
+  color:var(--orange);
+}
+
+/* =========================
+   ACCUEIL - FOND ARCHITECTURAL
+========================= */
+
 .hero {
-  background:linear-gradient(120deg,var(--navy),#07538E,var(--blue));
-  color:white;padding:100px 0
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:
+    linear-gradient(
+      120deg,
+      rgba(0,38,82,.97),
+      rgba(0,83,142,.94),
+      rgba(47,141,193,.92)
+    );
+  color:white;
+  padding:110px 0;
 }
-.hero-content {max-width:760px}
+
+/* Grille technique */
+
+.hero::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  opacity:.17;
+  background-image:
+    linear-gradient(
+      rgba(255,255,255,.35) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255,255,255,.35) 1px,
+      transparent 1px
+    );
+  background-size:42px 42px;
+  mask-image:linear-gradient(
+    90deg,
+    transparent,
+    #000 30%,
+    #000
+  );
+}
+
+/* Formes géométriques */
+
+.hero::after {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:520px;
+  height:520px;
+  right:-100px;
+  top:-90px;
+  opacity:.24;
+  border:1px solid rgba(255,255,255,.65);
+  transform:rotate(35deg);
+  background:
+    linear-gradient(
+      90deg,
+      transparent 49.8%,
+      rgba(255,255,255,.7) 50%,
+      transparent 50.2%
+    ),
+    linear-gradient(
+      0deg,
+      transparent 49.8%,
+      rgba(255,255,255,.7) 50%,
+      transparent 50.2%
+    );
+  box-shadow:
+    0 0 0 35px rgba(255,255,255,.035),
+    0 0 0 70px rgba(255,255,255,.035),
+    0 0 0 105px rgba(255,255,255,.035);
+  border-radius:35%;
+}
+
+.hero-content {
+  max-width:760px;
+  position:relative;
+  z-index:1;
+}
+
 .eyebrow {
-  color:#FFD0B3;text-transform:uppercase;
-  font-size:13px;font-weight:bold;letter-spacing:2px
+  color:#FFD0B3;
+  text-transform:uppercase;
+  font-size:13px;
+  font-weight:bold;
+  letter-spacing:2px;
 }
-h1 {font-size:clamp(42px,7vw,72px);line-height:1.08;margin:20px 0}
-h1 span {color:#FFB17F}
-.hero p {max-width:680px;color:#E6F1FA;font-size:18px}
-.actions {display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+
+h1 {
+  font-size:clamp(42px,7vw,72px);
+  line-height:1.08;
+  margin:20px 0;
+}
+
+h1 span {
+  color:#FFB17F;
+}
+
+.hero p {
+  max-width:680px;
+  color:#E6F1FA;
+  font-size:18px;
+}
+
+.actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px;
+  margin-top:30px;
+}
+
 .btn {
-  display:inline-block;padding:13px 22px;
-  border-radius:6px;text-decoration:none;font-weight:bold;
-  border:0;cursor:pointer;font-size:15px
+  display:inline-block;
+  padding:13px 22px;
+  border-radius:6px;
+  text-decoration:none;
+  font-weight:bold;
+  border:0;
+  cursor:pointer;
+  font-size:15px;
+  transition:all .2s;
 }
-.btn-primary {background:var(--orange);color:white}
-.btn-primary:hover {background:#E85D00}
-.btn-outline {border:1px solid white;color:white}
-section {padding:75px 0}
+
+.btn-primary {
+  background:var(--orange);
+  color:white;
+}
+
+.btn-primary:hover {
+  background:#E85D00;
+  transform:translateY(-2px);
+}
+
+.btn-outline {
+  border:1px solid white;
+  color:white;
+}
+
+.btn-outline:hover {
+  background:rgba(255,255,255,.12);
+}
+
+/* =========================
+   SECTIONS GÉNÉRALES
+========================= */
+
+section {
+  padding:75px 0;
+  scroll-margin-top:90px;
+}
+
 .section-label {
-  color:var(--orange);font-size:12px;font-weight:bold;
-  letter-spacing:2px;text-transform:uppercase
+  color:var(--orange);
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:2px;
+  text-transform:uppercase;
 }
-h2 {color:var(--navy);font-size:clamp(29px,4vw,42px);line-height:1.2;margin:10px 0 18px}
-.intro {color:var(--muted);max-width:800px;font-size:17px}
-.performance {background:var(--pale);text-align:center}
+
+h2 {
+  color:var(--navy);
+  font-size:clamp(29px,4vw,42px);
+  line-height:1.2;
+  margin:10px 0 18px;
+}
+
+.intro {
+  color:var(--muted);
+  max-width:800px;
+  font-size:17px;
+}
+
+/* =========================
+   RAPIDITÉ
+========================= */
+
+.performance {
+  background:var(--pale);
+  text-align:center;
+}
+
 .performance-box {
-  background:var(--navy);color:white;padding:38px 25px;
-  border-radius:12px;margin-top:30px
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(120deg,#003A79,#07538E,#126FA7);
+  color:white;
+  padding:45px 25px;
+  border-radius:12px;
+  margin-top:30px;
 }
-.performance-box h3 {font-size:clamp(27px,5vw,48px);line-height:1.2;margin-bottom:12px}
-.performance-box p {color:#DCEAF6;max-width:700px;margin:auto}
+
+.performance-box::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  opacity:.10;
+  background-image:
+    linear-gradient(45deg,transparent 48%,white 49%,transparent 50%),
+    linear-gradient(-45deg,transparent 48%,white 49%,transparent 50%);
+  background-size:65px 65px;
+}
+
+.performance-box h3,
+.performance-box p {
+  position:relative;
+}
+
+.performance-box h3 {
+  font-size:clamp(27px,5vw,48px);
+  line-height:1.2;
+  margin-bottom:12px;
+}
+
+.performance-box p {
+  color:#DCEAF6;
+  max-width:700px;
+  margin:auto;
+}
+
+/* =========================
+   AVANTAGES
+========================= */
+
 .advantages {
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-  gap:20px;margin-top:35px
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:20px;
+  margin-top:35px;
 }
+
 .advantage {
-  padding:27px;background:white;border:1px solid var(--line);
-  border-radius:10px;box-shadow:0 8px 24px rgba(0,58,121,.05)
+  padding:27px;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:10px;
+  box-shadow:0 8px 24px rgba(0,58,121,.05);
+  transition:transform .2s,box-shadow .2s;
 }
-.advantage-number {color:var(--orange);font-size:28px;font-weight:900;margin-bottom:12px}
-.advantage h3 {color:var(--navy);font-size:20px;margin-bottom:10px}
-.advantage p {color:var(--muted);font-size:15px}
-.about,.visitor-section {background:var(--pale)}
+
+.advantage:hover {
+  transform:translateY(-4px);
+  box-shadow:0 12px 28px rgba(0,58,121,.10);
+}
+
+.advantage-number {
+  color:var(--orange);
+  font-size:28px;
+  font-weight:900;
+  margin-bottom:12px;
+}
+
+.advantage h3 {
+  color:var(--navy);
+  font-size:20px;
+  margin-bottom:10px;
+}
+
+.advantage p {
+  color:var(--muted);
+  font-size:15px;
+}
+
+/* =========================
+   APERÇU DU LOGICIEL
+========================= */
+
+.shots {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:20px;
+  margin-top:30px;
+}
+
+.shots img {
+  width:100%;
+  border:1px solid var(--line);
+  border-radius:10px;
+}
+
+.shots figcaption {
+  color:var(--muted);
+  font-size:14px;
+  margin-top:6px;
+}
+
+/* =========================
+   À PROPOS
+========================= */
+
+.about,
+.visitor-section {
+  background:var(--pale);
+}
+
+.cards {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:20px;
+  margin-top:25px;
+}
+
 .about-panel {
+  position:relative;
+  overflow:hidden;
   background:linear-gradient(135deg,var(--navy),var(--blue));
-  color:white;border-radius:12px;padding:35px;margin-top:25px
+  color:white;
+  border-radius:12px;
+  padding:35px;
+  margin-top:25px;
 }
-.about-panel h3 {font-size:28px;margin-bottom:10px}
+
+.about-panel::after {
+  content:"";
+  position:absolute;
+  width:180px;
+  height:180px;
+  right:-65px;
+  bottom:-75px;
+  border:1px solid rgba(255,255,255,.25);
+  transform:rotate(45deg);
+  box-shadow:0 0 0 20px rgba(255,255,255,.04);
+}
+
+.about-panel h3 {
+  font-size:28px;
+  margin-bottom:10px;
+}
+
+.about-panel p {
+  position:relative;
+  z-index:1;
+}
+
+/* =========================
+   DISPONIBILITÉ
+========================= */
+
+#disponibilite .actions {
+  margin-top:25px;
+}
+
+/* =========================
+   FORMULAIRES
+========================= */
+
 .forms-grid {
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));
-  gap:24px;margin-top:32px;align-items:start
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(290px,1fr));
+  gap:24px;
+  margin-top:32px;
+  align-items:start;
 }
+
 .form-card {
-  background:white;border:1px solid var(--line);
-  border-radius:12px;padding:25px;
-  box-shadow:0 8px 24px rgba(0,58,121,.05)
+  background:white;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:25px;
+  box-shadow:0 8px 24px rgba(0,58,121,.05);
 }
-.form-card h3 {color:var(--navy);font-size:21px;margin-bottom:8px}
-.form-card>p {color:var(--muted);font-size:14px;margin-bottom:20px}
-.field {margin-bottom:16px}
+
+.form-card h3 {
+  color:var(--navy);
+  font-size:21px;
+  margin-bottom:8px;
+}
+
+.form-card>p {
+  color:var(--muted);
+  font-size:14px;
+  margin-bottom:20px;
+}
+
+.field {
+  margin-bottom:16px;
+}
+
 .field label {
-  display:block;font-size:14px;font-weight:bold;
-  margin-bottom:6px;color:var(--ink)
+  display:block;
+  font-size:14px;
+  font-weight:bold;
+  margin-bottom:6px;
+  color:var(--ink);
 }
-.field input,.field select,.field textarea {
-  width:100%;padding:12px;border:1px solid #CBD8E4;
-  border-radius:6px;font:inherit;font-size:14px;background:white
+
+.field input,
+.field select,
+.field textarea {
+  width:100%;
+  padding:12px;
+  border:1px solid #CBD8E4;
+  border-radius:6px;
+  font:inherit;
+  font-size:14px;
+  background:white;
 }
-.field textarea {min-height:115px;resize:vertical}
-.field input:focus,.field select:focus,.field textarea:focus {
-  outline:2px solid var(--blue);border-color:var(--blue)
+
+.field textarea {
+  min-height:115px;
+  resize:vertical;
 }
-.form-card .btn {width:100%}
-.form-note {font-size:12px;color:var(--muted);margin-top:12px}
-.contact {background:var(--navy);color:white}
-.contact h2 {color:white}
-.contact .intro {color:#DCEAF6}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline:2px solid var(--blue);
+  border-color:var(--blue);
+}
+
+.form-card .btn {
+  width:100%;
+}
+
+.form-note {
+  font-size:12px;
+  color:var(--muted);
+  margin-top:12px;
+}
+
+/* =========================
+   CONTACT ET RÉSEAUX
+========================= */
+
+.contact {
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  background:linear-gradient(120deg,#002B59,#003A79,#07538E);
+  color:white;
+}
+
+.contact::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  opacity:.10;
+  background-image:
+    linear-gradient(rgba(255,255,255,.4) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.4) 1px,transparent 1px);
+  background-size:50px 50px;
+}
+
+.contact h2 {
+  color:white;
+}
+
+.contact .intro {
+  color:#DCEAF6;
+}
+
 .contact-grid {
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:16px;margin-top:30px
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:16px;
+  margin-top:30px;
 }
+
 .contact-card {
-  padding:22px;border:1px solid rgba(255,255,255,.25);border-radius:9px
+  padding:22px;
+  border:1px solid rgba(255,255,255,.25);
+  border-radius:9px;
 }
-.contact-card small {display:block;color:#AFCDE5;font-weight:bold;margin-bottom:8px}
-.contact-card a {color:white;text-decoration:none;font-weight:bold;overflow-wrap:anywhere}
-.socials {display:flex;flex-wrap:wrap;gap:12px;margin-top:25px}
+
+.contact-card small {
+  display:block;
+  color:#AFCDE5;
+  font-weight:bold;
+  margin-bottom:8px;
+}
+
+.contact-card a {
+  color:white;
+  text-decoration:none;
+  font-weight:bold;
+  overflow-wrap:anywhere;
+}
+
+.socials {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:25px;
+}
+
 .socials a {
-  color:white;border:1px solid rgba(255,255,255,.5);
-  border-radius:6px;padding:10px 18px;text-decoration:none;font-weight:bold
+  color:white;
+  border:1px solid rgba(255,255,255,.5);
+  border-radius:6px;
+  padding:10px 18px;
+  text-decoration:none;
+  font-weight:bold;
+  transition:background .2s;
 }
-.socials a:hover {background:rgba(255,255,255,.12)}
+
+.socials a:hover {
+  background:rgba(255,255,255,.12);
+}
+
+/* =========================
+   PIED DE PAGE
+========================= */
+
 footer {
-  background:#002B59;color:#C5D6E5;
-  text-align:center;padding:24px;font-size:13px
+  background:#002B59;
+  color:#C5D6E5;
+  text-align:center;
+  padding:24px;
+  font-size:13px;
 }
+
+/* =========================
+   RESPONSIVE
+========================= */
+
 @media(max-width:760px) {
-  .nav {flex-direction:column;padding:15px 0}
-  nav {justify-content:center;gap:12px}
-  .hero {padding:70px 0}
-  section {padding:55px 0}
+  .nav {
+    flex-direction:column;
+    padding:15px 0;
+  }
+
+  nav {
+    justify-content:center;
+    gap:12px;
+  }
+
+  nav a {
+    font-size:13px;
+  }
+
+  .hero {
+    padding:70px 0;
+  }
+
+  .hero::after {
+    width:300px;
+    height:300px;
+    right:-150px;
+  }
+
+  section {
+    padding:55px 0;
+  }
+
+  .brand img {
+    width:55px;
+    height:55px;
+  }
+
+  .about-panel {
+    padding:25px;
+  }
 }
-.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:30px}
-.shots img{width:100%;border:1px solid var(--line);border-radius:10px}
-.shots figcaption{color:var(--muted);font-size:14px;margin-top:6px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:25px}
-.note{font-size:13px;opacity:.85;margin-top:12px}
-section{scroll-margin-top:90px}
-@media(max-width:760px){header{position:static}section{scroll-margin-top:0}}
+
+@media(max-width:760px) {
+  header {
+    position:static;
+  }
+
+  section {
+    scroll-margin-top:0;
+  }
+}
 </style>
 </head>
 
@@ -175,14 +684,15 @@ section{scroll-margin-top:90px}
 
 <header>
 <div class="container nav">
+
   <a class="brand" href="#accueil">
-    <img src="images/logo-jakundan.png" alt="Logo JAKUNDAN"
-         onerror="this.style.display='none'">
+    <img src="images/logo-jakundan.png" alt="Logo JAKUNDAN">
     <span>
       <span class="brand-name">JAKUNDAN</span>
       <span class="brand-tag">CONCEVOIR. CRÉER. RÉALISER.</span>
     </span>
   </a>
+
   <nav>
     <a href="#accueil">Accueil</a>
     <a href="#avantages">Avantages</a>
@@ -192,62 +702,156 @@ section{scroll-margin-top:90px}
     <a href="#probleme">Signaler un problème</a>
     <a href="#contact">Contact</a>
   </nav>
+
 </div>
 </header>
 
 <main>
 
+<!-- =========================
+     ACCUEIL
+========================= -->
+
 <section class="hero" id="accueil">
+
 <div class="container hero-content">
-  <div class="eyebrow">Dessin et conception architecturale</div>
-  <h1>Gagnez du temps.<br><span>Donnez vie</span><br>à vos idées.</h1>
+
+  <div class="eyebrow">
+    Dessin et conception architecturale
+  </div>
+
+  <h1>
+    Gagnez du temps.<br>
+    <span>Donnez vie</span><br>
+    à vos idées.
+  </h1>
+
   <p>
     JAKUNDAN est un logiciel dédié au dessin architectural,
     à l'aménagement et à la présentation de projets.
     Un environnement de travail conçu pour simplifier vos tâches,
     accélérer votre conception et valoriser vos réalisations.
   </p>
+
   <div class="actions">
-    <a href="#avantages" class="btn btn-primary">Découvrir les avantages</a>
-    <a href="#contact" class="btn btn-outline">Nous contacter</a>
-    <a href="#disponibilite" class="btn btn-outline">Bientôt disponible</a>
+    <a href="#avantages" class="btn btn-primary">
+      Découvrir les avantages
+    </a>
+
+    <a href="#contact" class="btn btn-outline">
+      Nous contacter
+    </a>
+
+    <a href="#disponibilite" class="btn btn-outline">
+      Bientôt disponible
+    </a>
   </div>
+
 </div>
 </section>
+
+<!-- =========================
+     PERFORMANCE
+========================= -->
 
 <section class="performance">
+
 <div class="container">
-  <div class="section-label">La rapidité JAKUNDAN</div>
-  <h2>Plus de temps pour créer.</h2>
-  <div class="performance-box">
-    <h3>2 heures deviennent<br>10 à 20 minutes.</h3>
-    <p>
-      Des travaux de dessin et d'aménagement qui pouvaient demander
-      plusieurs heures peuvent être réalisés en quelques minutes
-      avec JAKUNDAN, selon la nature et la complexité du projet.
-    </p>
-    <p class="note">Estimation indicative : le gain de temps varie selon le projet et l’utilisateur.</p>
+
+  <div class="section-label">
+    La rapidité JAKUNDAN
   </div>
+
+  <h2>
+    Plus de temps pour créer.
+  </h2>
+
+  <div class="performance-box">
+
+    <h3>
+      Concevez plus vite.<br>
+      Réalisez davantage.
+    </h3>
+
+    <p>
+      JAKUNDAN permet de réduire considérablement le temps consacré
+      aux opérations de dessin et d'aménagement, pour vous permettre
+      de vous concentrer davantage sur la créativité, la conception
+      et la qualité de vos réalisations.
+    </p>
+
+  </div>
+
 </div>
 </section>
+
+<!-- =========================
+     APERÇU DU LOGICIEL
+========================= -->
 
 <section id="apercu" hidden>
+
 <div class="container">
-  <div class="section-label">En images</div>
-  <h2>JAKUNDAN à l’œuvre.</h2>
-  <div class="shots">
-    <figure hidden><img src="images/capture-1.png" alt="Tracer les murs" onload="this.parentNode.hidden=false;document.getElementById('apercu').hidden=false"><figcaption>Tracer les murs</figcaption></figure>
-    <figure hidden><img src="images/capture-2.png" alt="Placer portes et fenêtres" onload="this.parentNode.hidden=false;document.getElementById('apercu').hidden=false"><figcaption>Placer portes et fenêtres</figcaption></figure>
-    <figure hidden><img src="images/capture-3.png" alt="Coter le plan" onload="this.parentNode.hidden=false;document.getElementById('apercu').hidden=false"><figcaption>Coter le plan</figcaption></figure>
-    <figure hidden><img src="images/capture-4.png" alt="Exporter la planche" onload="this.parentNode.hidden=false;document.getElementById('apercu').hidden=false"><figcaption>Exporter la planche</figcaption></figure>
+
+  <div class="section-label">
+    En images
   </div>
+
+  <h2>
+    JAKUNDAN à l’œuvre.
+  </h2>
+
+  <div class="shots">
+
+    <figure hidden>
+      <img src="images/capture-1.png"
+           alt="Tracer les murs"
+           onload="this.parentNode.hidden=false;document.getElementById('apercu').hidden=false">
+      <figcaption>Tracer les murs</figcaption>
+    </figure>
+
+    <figure hidden>
+      <img src="images/capture-2.png"
+           alt="Placer portes et fenêtres"
+           onload="this.parentNode.hidden=false;document.getElementById('apercu').hidden=false">
+      <figcaption>Placer portes et fenêtres</figcaption>
+    </figure>
+
+    <figure hidden>
+      <img src="images/capture-3.png"
+           alt="Coter le plan"
+           onload="this.parentNode.hidden=false;document.getElementById('apercu').hidden=false">
+      <figcaption>Coter le plan</figcaption>
+    </figure>
+
+    <figure hidden>
+      <img src="images/capture-4.png"
+           alt="Exporter la planche"
+           onload="this.parentNode.hidden=false;document.getElementById('apercu').hidden=false">
+      <figcaption>Exporter la planche</figcaption>
+    </figure>
+
+  </div>
+
 </div>
 </section>
 
+<!-- =========================
+     AVANTAGES
+========================= -->
+
 <section id="avantages">
+
 <div class="container">
-  <div class="section-label">Pourquoi JAKUNDAN ?</div>
-  <h2>Cinq avantages pour transformer votre travail.</h2>
+
+  <div class="section-label">
+    Pourquoi JAKUNDAN ?
+  </div>
+
+  <h2>
+    Cinq avantages pour transformer votre travail.
+  </h2>
+
   <p class="intro">
     JAKUNDAN met l'accent sur la rapidité d'exécution,
     la simplicité des opérations et la qualité de présentation
@@ -255,6 +859,7 @@ section{scroll-margin-top:90px}
   </p>
 
   <div class="advantages">
+
     <article class="advantage">
       <div class="advantage-number">01</div>
       <h3>Une rapidité de conception remarquable</h3>
@@ -304,48 +909,113 @@ section{scroll-margin-top:90px}
         architecturaux une présentation claire et professionnelle.
       </p>
     </article>
+
   </div>
+
 </div>
 </section>
 
+<!-- =========================
+     À PROPOS
+========================= -->
+
 <section class="about" id="apropos">
+
 <div class="container">
-  <div class="section-label">À propos du logiciel</div>
-  <h2>Un outil pensé pour vos projets.</h2>
+
+  <div class="section-label">
+    À propos du logiciel
+  </div>
+
+  <h2>
+    Un outil pensé pour vos projets.
+  </h2>
+
   <p class="intro">
     JAKUNDAN ambitionne de réunir dans un même environnement
     les outils essentiels du dessin, de l'aménagement et de la
     présentation architecturale.
   </p>
+
   <div class="cards">
+
     <div class="about-panel">
       <h3>D’où vient le nom ?</h3>
-      <p>JAKUNDAN vient du baoulé « ja ɔ akundan », qui veut dire « Trace ta pensée ».</p>
+      <p>
+        JAKUNDAN vient du baoulé « ja ɔ akundan »,
+        qui veut dire « Trace ta pensée ».
+      </p>
     </div>
+
     <div class="about-panel">
       <h3>Le créateur</h3>
-      <p>JAKUNDAN est conçu par Kouame Koffi Claude Constantin, étudiant en Architecture d’intérieur &amp; Design à l’INSAAC (Abidjan). Un outil né de la pratique du dessin, pour répondre à des besoins vécus.</p>
+      <p>
+        JAKUNDAN est conçu par Kouame Koffi Claude Constantin,
+        étudiant en Architecture d’intérieur &amp; Design à l’INSAAC
+        (Abidjan). Un outil né de la pratique du dessin,
+        pour répondre à des besoins vécus.
+      </p>
     </div>
+
   </div>
+
 </div>
 </section>
+
+<!-- =========================
+     DISPONIBILITÉ
+========================= -->
 
 <section id="disponibilite">
+
 <div class="container">
-  <div class="section-label">Disponibilité</div>
-  <h2>Bientôt disponible.</h2>
-  <p class="intro">JAKUNDAN est prévu pour les ordinateurs Windows, macOS et Linux. Le téléchargement et les conditions d’accès seront annoncés ici.</p>
-  <div class="actions">
-    <a class="btn btn-primary" href="https://wa.me/2250544927793?text=Bonjour%2C%20pr%C3%A9venez-moi%20de%20la%20sortie%20de%20JAKUNDAN.">Me prévenir par WhatsApp</a>
-    <a class="btn btn-primary" href="mailto:jakundan5@gmail.com?subject=Pr%C3%A9venez-moi%20de%20la%20sortie%20de%20JAKUNDAN">Me prévenir par e-mail</a>
+
+  <div class="section-label">
+    Disponibilité
   </div>
+
+  <h2>
+    Bientôt disponible.
+  </h2>
+
+  <p class="intro">
+    JAKUNDAN est prévu pour les ordinateurs Windows, macOS et Linux.
+    Le téléchargement et les conditions d’accès seront annoncés ici.
+  </p>
+
+  <div class="actions">
+
+    <a class="btn btn-primary"
+       href="https://wa.me/2250544927793?text=Bonjour%2C%20pr%C3%A9venez-moi%20de%20la%20sortie%20de%20JAKUNDAN.">
+      Me prévenir par WhatsApp
+    </a>
+
+    <a class="btn btn-primary"
+       href="mailto:jakundan5@gmail.com?subject=Pr%C3%A9venez-moi%20de%20la%20sortie%20de%20JAKUNDAN">
+      Me prévenir par e-mail
+    </a>
+
+  </div>
+
 </div>
 </section>
 
+<!-- =========================
+     AVIS ET FORMULAIRES
+========================= -->
+
 <section class="visitor-section">
+
 <div class="container">
-  <div class="section-label">Votre avis nous intéresse</div>
-  <h2>Faisons évoluer JAKUNDAN ensemble.</h2>
+
+  <div class="section-label">
+    Votre avis nous intéresse
+  </div>
+
+  <h2>
+    Faisons évoluer JAKUNDAN ensemble.
+  </h2>
+
   <p class="intro">
     Votre retour nous aide à mieux comprendre nos visiteurs,
     à améliorer le logiciel et à développer de nouvelles fonctionnalités.
@@ -353,18 +1023,33 @@ section{scroll-margin-top:90px}
 
   <div class="forms-grid">
 
+    <!-- ORIGINE DE LA DÉCOUVERTE -->
+
     <div class="form-card">
+
       <h3>Comment avez-vous connu JAKUNDAN ?</h3>
-      <p>Cette question nous aide à mieux comprendre comment vous avez découvert le logiciel.</p>
+
+      <p>
+        Cette question nous aide à mieux comprendre comment
+        vous avez découvert le logiciel.
+      </p>
 
       <form action="https://formsubmit.co/jakundan5@gmail.com" method="POST">
-        <input type="hidden" name="_subject" value="JAKUNDAN - Comment un visiteur a connu le logiciel">
+
+        <input type="hidden" name="_subject"
+               value="JAKUNDAN - Comment un visiteur a connu le logiciel">
+
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_captcha" value="true">
 
         <div class="field">
+
           <label for="origine">Votre réponse</label>
-          <select id="origine" name="Comment avez-vous connu JAKUNDAN ?" required>
+
+          <select id="origine"
+                  name="Comment avez-vous connu JAKUNDAN ?"
+                  required>
+
             <option value="">Choisissez une réponse</option>
             <option>Par un ami ou une connaissance</option>
             <option>Par une recherche sur Internet</option>
@@ -374,90 +1059,175 @@ section{scroll-margin-top:90px}
             <option>Par YouTube</option>
             <option>Par un autre réseau social</option>
             <option>Autre</option>
+
           </select>
+
         </div>
 
         <div class="field">
+
           <label for="origine-autre">Précision (facultatif)</label>
-          <input id="origine-autre" name="Précision" type="text"
+
+          <input id="origine-autre"
+                 name="Précision"
+                 type="text"
                  placeholder="Précisez si nécessaire">
+
         </div>
 
-        <button class="btn btn-primary" type="submit">Envoyer ma réponse</button>
+        <button class="btn btn-primary" type="submit">
+          Envoyer ma réponse
+        </button>
+
       </form>
-      <p class="form-note">Vos réponses seront utilisées pour mieux connaître les visiteurs de JAKUNDAN.</p>
+
+      <p class="form-note">
+        Vos réponses seront utilisées pour mieux connaître
+        les visiteurs de JAKUNDAN.
+      </p>
+
     </div>
 
+    <!-- COMMENTAIRES ET SUGGESTIONS -->
+
     <div class="form-card" id="avis">
+
       <h3>Commentaires et suggestions</h3>
-      <p>Une remarque, une idée ou une fonctionnalité à proposer ? Nous sommes à votre écoute.</p>
+
+      <p>
+        Une remarque, une idée ou une fonctionnalité à proposer ?
+        Nous sommes à votre écoute.
+      </p>
 
       <form action="https://formsubmit.co/jakundan5@gmail.com" method="POST">
-        <input type="hidden" name="_subject" value="JAKUNDAN - Commentaire ou suggestion">
+
+        <input type="hidden" name="_subject"
+               value="JAKUNDAN - Commentaire ou suggestion">
+
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_captcha" value="true">
 
         <div class="field">
+
           <label for="avis-nom">Nom ou pseudonyme (facultatif)</label>
-          <input id="avis-nom" name="Nom" type="text" placeholder="Votre nom">
+
+          <input id="avis-nom"
+                 name="Nom"
+                 type="text"
+                 placeholder="Votre nom">
+
         </div>
 
         <div class="field">
+
           <label for="avis-email">Adresse e-mail (facultatif)</label>
-          <input id="avis-email" name="Email" type="email" placeholder="Votre adresse e-mail">
+
+          <input id="avis-email"
+                 name="Email"
+                 type="email"
+                 placeholder="Votre adresse e-mail">
+
         </div>
 
         <div class="field">
+
           <label for="avis-type">Type de message</label>
-          <select id="avis-type" name="Type de message" required>
+
+          <select id="avis-type"
+                  name="Type de message"
+                  required>
+
             <option value="">Choisissez</option>
             <option>Avis sur JAKUNDAN</option>
             <option>Suggestion d'amélioration</option>
             <option>Nouvelle fonctionnalité</option>
             <option>Témoignage d'utilisation</option>
             <option>Autre</option>
+
           </select>
+
         </div>
 
         <div class="field">
+
           <label for="avis-message">Votre commentaire</label>
-          <textarea id="avis-message" name="Commentaire" required
+
+          <textarea id="avis-message"
+                    name="Commentaire"
+                    required
                     placeholder="Écrivez votre message ici..."></textarea>
+
         </div>
 
-        <button class="btn btn-primary" type="submit">Envoyer mon commentaire</button>
+        <button class="btn btn-primary" type="submit">
+          Envoyer mon commentaire
+        </button>
+
       </form>
+
     </div>
 
+    <!-- SIGNALEMENT -->
+
     <div class="form-card" id="probleme">
+
       <h3>Signaler un problème</h3>
-      <p>Vous rencontrez une difficulté avec JAKUNDAN ? Décrivez-la afin que nous puissions l'examiner.</p>
+
+      <p>
+        Vous rencontrez une difficulté avec JAKUNDAN ?
+        Décrivez-la afin que nous puissions l'examiner.
+      </p>
 
       <form action="https://formsubmit.co/jakundan5@gmail.com" method="POST">
-        <input type="hidden" name="_subject" value="JAKUNDAN - Signalement d'un problème">
+
+        <input type="hidden" name="_subject"
+               value="JAKUNDAN - Signalement d'un problème">
+
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_captcha" value="true">
 
         <div class="field">
+
           <label for="probleme-nom">Nom ou pseudonyme (facultatif)</label>
-          <input id="probleme-nom" name="Nom" type="text" placeholder="Votre nom">
+
+          <input id="probleme-nom"
+                 name="Nom"
+                 type="text"
+                 placeholder="Votre nom">
+
         </div>
 
         <div class="field">
+
           <label for="probleme-email">Adresse e-mail</label>
-          <input id="probleme-email" name="Email" type="email"
-                 placeholder="Pour pouvoir vous répondre" required>
+
+          <input id="probleme-email"
+                 name="Email"
+                 type="email"
+                 placeholder="Pour pouvoir vous répondre"
+                 required>
+
         </div>
 
         <div class="field">
+
           <label for="probleme-version">Version de JAKUNDAN</label>
-          <input id="probleme-version" name="Version du logiciel" type="text"
+
+          <input id="probleme-version"
+                 name="Version du logiciel"
+                 type="text"
                  placeholder="Exemple : V1.0">
+
         </div>
 
         <div class="field">
+
           <label for="probleme-type">Nature du problème</label>
-          <select id="probleme-type" name="Nature du problème" required>
+
+          <select id="probleme-type"
+                  name="Nature du problème"
+                  required>
+
             <option value="">Choisissez</option>
             <option>Erreur au démarrage</option>
             <option>Problème de dessin ou d'outil</option>
@@ -465,58 +1235,109 @@ section{scroll-margin-top:90px}
             <option>Problème d'exportation</option>
             <option>Problème d'affichage</option>
             <option>Autre problème</option>
+
           </select>
+
         </div>
 
         <div class="field">
-          <label for="probleme-description">Description du problème</label>
-          <textarea id="probleme-description" name="Description du problème"
-                    required placeholder="Décrivez les étapes et le problème rencontré..."></textarea>
+
+          <label for="probleme-description">
+            Description du problème
+          </label>
+
+          <textarea id="probleme-description"
+                    name="Description du problème"
+                    required
+                    placeholder="Décrivez les étapes et le problème rencontré..."></textarea>
+
         </div>
 
-        <button class="btn btn-primary" type="submit">Envoyer le signalement</button>
+        <button class="btn btn-primary" type="submit">
+          Envoyer le signalement
+        </button>
+
       </form>
-      <p class="form-note">N'indiquez aucune information personnelle sensible dans votre signalement.</p>
+
+      <p class="form-note">
+        N'indiquez aucune information personnelle sensible
+        dans votre signalement.
+      </p>
+
     </div>
 
   </div>
+
 </div>
 </section>
 
+<!-- =========================
+     CONTACT
+========================= -->
+
 <section class="contact" id="contact">
+
 <div class="container">
-  <div class="section-label">Restons en contact</div>
-  <h2>Suivez l'évolution de JAKUNDAN.</h2>
+
+  <div class="section-label">
+    Restons en contact
+  </div>
+
+  <h2>
+    Suivez l'évolution de JAKUNDAN.
+  </h2>
+
   <p class="intro">
     Pour toute information, collaboration ou actualité concernant
     le logiciel, contactez-nous ou retrouvez-nous sur nos réseaux.
   </p>
 
   <div class="contact-grid">
+
     <div class="contact-card">
       <small>E-MAIL</small>
-      <a href="mailto:jakundan5@gmail.com">jakundan5@gmail.com</a>
+      <a href="mailto:jakundan5@gmail.com">
+        jakundan5@gmail.com
+      </a>
     </div>
+
     <div class="contact-card">
       <small>TÉLÉPHONE / WHATSAPP</small>
-      <a href="https://wa.me/2250544927793">+225 05 44 92 77 93</a>
+      <a href="https://wa.me/2250544927793">
+        +225 05 44 92 77 93
+      </a>
     </div>
+
   </div>
 
   <div class="socials">
+
     <a href="https://www.facebook.com/share/1EWUjYaPVb/"
-       target="_blank" rel="noopener noreferrer">Facebook</a>
+       target="_blank"
+       rel="noopener noreferrer">
+      Facebook
+    </a>
+
     <a href="https://youtube.com/@jakundan"
-       target="_blank" rel="noopener noreferrer">YouTube</a>
+       target="_blank"
+       rel="noopener noreferrer">
+      YouTube
+    </a>
+
   </div>
+
 </div>
 </section>
 
 </main>
 
+<!-- =========================
+     PIED DE PAGE
+========================= -->
+
 <footer>
-© 2026 JAKUNDAN — Tous droits réservés.<br>
-Concevoir. Créer. Réaliser.
+  © 2026 JAKUNDAN — Tous droits réservés.<br>
+  Concevoir. Créer. Réaliser.
 </footer>
 
 </body>
